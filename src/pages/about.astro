@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, visual } from '../data/site';
+---
+<Base title="About" description="Moimma Ali Khan is a product designer working across UX strategy, visual design and product thinking. Face withheld, process open." page="about">
+  <section class="ab-hero wrap" aria-labelledby="ab-title">
+    <h1 id="ab-title" class="ab-hero__title display">
+      <span class="l1" data-resolve data-intro data-resolve-from="50" data-resolve-to="118">Face withheld.</span>
+      <span class="l2" data-resolve data-intro data-resolve-from="50" data-resolve-to="118">Process open.</span>
+    </h1>
+    <figure class="ab-hero__img" data-pixel>
+      <img src="/img/about-purple.webp" width="1800" height="1013" alt="Moimma from behind in a dark hood and denim jacket against a violet wall" fetchpriority="high" decoding="async" />
+    </figure>
+  </section>
+
+  <section class="ab-bio wrap grid" aria-label="Bio">
+    <p class="ab-bio__lead h-l" data-split="lines">{site.about[0]}</p>
+    <div class="ab-bio__rest prose">
+      {site.about.slice(1).map((t) => <p data-reveal="fade">{t}</p>)}
+      <p data-reveal="fade">Currently open to product design roles and projects. Write to <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+
+  <section class="process" data-tone="dark" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title" class="display h-xl" data-split="lines">How a state gets resolved</h2>
+      <ol class="process__list">
+        {site.process.map((s, i) => (
+          <li class="process__item" data-lock={`state: ${s.label.toLowerCase()}`} tabindex="0">
+            <span class="process__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="process__h" data-text={s.label}><span>{s.label}</span></h3>
+            <p class="process__t muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="visual wrap" aria-labelledby="visual-title">
+    <div class="visual__head">
+      <h2 id="visual-title" class="display h-xl" data-split="lines">Off the screen</h2>
+      <p class="muted">Merch, posters, tickets and ads. The same eye, printed.</p>
+    </div>
+    <ul class="wall">
+      {visual.map((v, i) => (
+        <li class={`wall__item wall__item--${i + 1}`} data-lock={`print: ${v.caption!.split('·')[0].trim().toLowerCase()}`}>
+          <figure data-pixel data-delay={String((i % 3) * 0.08)}>
+            <img src={v.src} width={v.w} height={v.h} alt={v.alt} loading="lazy" decoding="async" />
+            <figcaption class="mono muted">{v.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

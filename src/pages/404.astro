@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not a page" description="This state does not exist. Moimma designs empty states too, and this one is on purpose." page="404">
+  <section class="nf wrap" aria-labelledby="nf-title">
+    <div class="nf__text">
+      <p class="mono muted">Error state · 404</p>
+      <h1 id="nf-title" class="display nf__title" data-split="lines" data-intro>This state does not exist.</h1>
+      <p class="lede">I design empty states too. This one is on purpose. Hit the pineapple, or go somewhere that resolves.</p>
+      <p class="mono">hits: <span data-crush-count>00</span></p>
+      <a class="btn" href="/" data-fill data-lock="state: home"><span class="btn__fill" aria-hidden="true"></span>Take me to a state that exists <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="nf__stage" data-crush>
+      <button class="nf__fruit" type="button" data-crush-target data-lock="unclassified: pineapple">
+        <span class="sr-only" data-crush-name>Crush the pineapple</span>
+        <span class="nf__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="nf__tag mono" data-crush-label aria-hidden="true">unclassified object: not a page</span>
+        <img class="fruit" src="/img/pineapple.webp" width="500" height="1018" alt="" />
+        <span class="juice" aria-hidden="true">{Array.from({ length: 14 }, () => <i></i>)}</span>
+      </button>
+      <img class="hammer" src="/img/hammer.webp" width="400" height="685" alt="" aria-hidden="true" />
+    </div>
+  </section>
+</Base>

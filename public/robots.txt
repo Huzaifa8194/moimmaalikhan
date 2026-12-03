@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moimma.design/sitemap-index.xml

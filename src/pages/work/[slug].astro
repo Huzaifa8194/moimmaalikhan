@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length], i } }));
+}
+const { p, next, i } = Astro.props;
+const soft = p.tone === 'soft';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  description: p.summary,
+  creator: { '@type': 'Person', name: site.name },
+  image: new URL(p.cover.src, site.url).href,
+};
+// Gallery is interleaved after chapters 2 and 3.
+const g = p.gallery;
+---
+<Base title={`${p.title}, ${p.domain.toLowerCase()}`} description={p.summary.length > 120 ? p.summary : `${p.summary} Case study by ${site.name}.`} image={p.cover.src} page="case" jsonLd={jsonLd}>
+  <article class={`case ${soft ? 'case--soft' : ''}`} data-soft={soft ? '' : undefined} style={`--p1:${p.palette[0]};--p2:${p.palette[1] ?? p.palette[0]}`}>
+    <header class="case__hero wrap">
+      <p class="case__crumb mono"><a class="util" href="/work/" data-lock="back: work">Work</a> <span aria-hidden="true">/</span> {String(i + 1).padStart(2, '0')} of {projects.length}</p>
+      <h1 class="case__title display" data-resolve data-intro data-resolve-from="50" data-resolve-to="112">{p.title}</h1>
+      <p class="case__summary lede" data-split="lines" data-intro data-delay="0.25">{p.summary}</p>
+      <dl class="case__meta">
+        <div><dt class="mono muted">Domain</dt><dd>{p.domain}</dd></div>
+        <div><dt class="mono muted">Discipline</dt><dd>{p.discipline}</dd></div>
+        <div><dt class="mono muted">Role</dt><dd>{p.role}</dd></div>
+        <div><dt class="mono muted">States designed</dt><dd>{p.states.join(' / ')}</dd></div>
+      </dl>
+    </header>
+
+    <figure class="case__cover" data-pixel>
+      <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} fetchpriority="high" decoding="async" />
+    </figure>
+
+    <div class="case__body wrap">
+      <nav class="meter" data-meter aria-label="Case chapters">
+        <ol>
+          {p.chapters.map((c) => (
+            <li data-meter-item><a href={`#${c.key}`}>{c.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="chapters">
+        {p.chapters.map((c, n) => (
+          <>
+            <section class="chapter" id={c.key} data-chapter aria-labelledby={`${c.key}-h`}>
+              <p class="chapter__label mono muted">{c.label}</p>
+              <h2 id={`${c.key}-h`} class="chapter__h h-l" data-split="lines">{c.heading}</h2>
+              <div class="prose chapter__text">
+                {c.text.map((t) => <p data-reveal="fade">{t}</p>)}
+              </div>
+              {c.key === 'states' && (
+                <ol class="states" aria-label="States designed">
+                  {p.states.map((s, k) => (
+                    <li><span class="states__n mono">{String(k + 1).padStart(2, '0')}</span><span class="states__w" data-resolve data-resolve-from="50" data-resolve-to="140">{s}</span></li>
+                  ))}
+                </ol>
+              )}
+            </section>
+            {n === 0 && g[0] && (
+              <figure class="shot shot--wide" data-pixel>
+                <img src={g[0].src} width={g[0].w} height={g[0].h} alt={g[0].alt} loading="lazy" decoding="async" />
+                <figcaption class="mono muted">{g[0].caption}</figcaption>
+              </figure>
+            )}
+            {n === 1 && g[1] && g[2] && (
+              <div class="shots-pair">
+                <figure class="shot" data-pixel>
+                  <img src={g[1].src} width={g[1].w} height={g[1].h} alt={g[1].alt} loading="lazy" decoding="async" />
+                  <figcaption class="mono muted">{g[1].caption}</figcaption>
+                </figure>
+                <figure class="shot shot--offset" data-pixel data-delay="0.12">
+                  <img src={g[2].src} width={g[2].w} height={g[2].h} alt={g[2].alt} loading="lazy" decoding="async" />
+                  <figcaption class="mono muted">{g[2].caption}</figcaption>
+                </figure>
+              </div>
+            )}
+            {n === 2 && g[3] && (
+              <figure class="shot shot--wide" data-pixel>
+                <img src={g[3].src} width={g[3].w} height={g[3].h} alt={g[3].alt} loading="lazy" decoding="async" />
+                <figcaption class="mono muted">{g[3].caption}</figcaption>
+              </figure>
+            )}
+          </>
+        ))}
+        {g[4] && (
+          <figure class="shot shot--small" data-pixel>
+            <img src={g[4].src} width={g[4].w} height={g[4].h} alt={g[4].alt} loading="lazy" decoding="async" />
+            <figcaption class="mono muted">{g[4].caption}</figcaption>
+          </figure>
+        )}
+        <section class="palette" aria-label="Palette">
+          <p class="mono muted">Palette</p>
+          <ul>
+            {p.palette.map((c) => <li style={`--c:${c}`}><span class="mono">{c}</span></li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <a class="next wrap" href={`/work/${next.slug}/`} data-lock={`next: ${next.short}`}>
+      <span class="next__label mono">Next case</span>
+      <span class="next__title display"><span>{next.title}</span><span aria-hidden="true">{next.title}</span></span>
+      <span class="next__domain muted">{next.domain}</span>
+    </a>
+  </article>
+</Base>

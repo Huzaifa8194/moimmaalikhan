@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="finale" id="contact" data-tone="dark">
+  <div class="finale__top wrap">
+    <h2 class="finale__verdict display">
+      <span class="v1" data-resolve data-resolve-from="55" data-resolve-to="100">Identity: withheld.</span>
+      <span class="v2" data-resolve data-resolve-from="55" data-resolve-to="100">Contact: confirmed.</span>
+    </h2>
+  </div>
+
+  <div class="finale__mail wrap">
+    <a class="mail" href={`mailto:${site.email}`} data-lock="contact: confirmed" data-lock-pad="10">
+      <span class="mail__text">{site.email}</span>
+    </a>
+    <div class="mail__actions">
+      <a class="btn" href={`mailto:${site.email}`} data-fill data-lock="action: write"><span class="btn__fill" aria-hidden="true"></span>Email me <span class="arr" aria-hidden="true">→</span></a>
+      <button class="btn btn--ghost" type="button" data-copy={site.email} data-fill data-lock="action: copy"><span class="btn__fill" aria-hidden="true"></span><span class="copy__a">Copy address</span><span class="copy__b" aria-hidden="true">Copied</span></button>
+      <p class="mono copy__status" data-copy-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="finale__base wrap">
+    <ul class="finale__social">
+      {site.socials.map((s) => (
+        <li><a class="util" href={s.href} target="_blank" rel="noopener me">{s.label} <span class="muted">{s.handle}</span></a></li>
+      ))}
+    </ul>
+    <p class="mono muted finale__small">Set in Anybody and Martian Mono. Built with Astro and GSAP.</p>
+    <p class="mono muted finale__small">© {year} {site.name}</p>
+  </div>
+</footer>

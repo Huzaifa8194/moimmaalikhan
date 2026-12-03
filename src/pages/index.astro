@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, site } from '../data/site';
+import { MASK_BOX, webSVGInner } from '../motion/web';
+const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
+const name = ['M', 'O', 'I', 'M', 'M', 'A'];
+const left = name.slice(0, 3), right = name.slice(3);
+---
+<Base page="home">
+  <link slot="head" rel="preload" as="image" href="/img/portrait.webp" imagesrcset="/img/portrait-m.webp 1400w, /img/portrait.webp 2560w" imagesizes="max(100vw, 177.78svh)" fetchpriority="high" />
+
+  <!-- HERO: a detection pass over a masked designer -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sr-only">Moimma Ali Khan, product designer</h1>
+
+    <div class="frame">
+      <img class="hero__photo" src="/img/portrait.webp" srcset="/img/portrait-m.webp 1400w, /img/portrait.webp 2560w" sizes="max(100vw, 177.78svh)"
+        width="2560" height="1440" alt="Moimma in a navy hoodie and a navy mask with white web lines, hand at her chin, against a lavender wall" fetchpriority="high" decoding="async" data-critical />
+      <svg class="web web--solid" data-web viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" set:html={webSVGInner('ws')}></svg>
+    </div>
+
+    <!-- Her name sits behind her: the web and the letters tuck behind the mask. -->
+    <div class="name frame" aria-hidden="true">
+      <span class="w w--l">{left.map((c) => <span data-letter>{c}</span>)}</span>
+      <span class="w w--r">{right.map((c) => <span data-letter>{c}</span>)}</span>
+    </div>
+    <div class="frame person" aria-hidden="true">
+      <img src="/img/person.webp" srcset="/img/person-m.webp 1400w, /img/person.webp 2560w" sizes="max(100vw, 177.78svh)" width="2560" height="1440" alt="" decoding="async" />
+      <span class="hero__mask" data-mask data-lock="face: withheld" data-lock-pad="0"
+        style={`left:${pct(MASK_BOX.l)};top:${pct(MASK_BOX.t)};width:${pct(MASK_BOX.w)};height:${pct(MASK_BOX.h)}`}></span>
+    </div>
+
+    <!-- The scan layer: what the detector sees inside the lens. Same layout, other truth. -->
+    <div class="scan" aria-hidden="true">
+      <div class="frame">
+        <img src="/img/portrait-scan.webp" srcset="/img/portrait-scan-m.webp 1400w, /img/portrait-scan.webp 2560w" sizes="max(100vw, 177.78svh)" width="2560" height="1440" alt="" decoding="async" />
+        <svg class="web web--scan" data-web viewBox="0 0 1600 900" preserveAspectRatio="none" set:html={webSVGInner('wp')}></svg>
+      </div>
+      <div class="name name--scan frame">
+        <span class="w w--l">{left.map((c) => <span data-letter>{c}</span>)}</span>
+        <span class="w w--r">{right.map((c) => <span data-letter>{c}</span>)}</span>
+      </div>
+      <p class="scan__note mono">edges: 1 person · face: withheld · work: on display</p>
+    </div>
+    <span class="lens-ring" aria-hidden="true"></span>
+
+    <p class="hero__line">{site.heroLine}</p>
+    <a class="hero__cue mono" href="#work" data-lock="scroll: work">Scroll to resolve</a>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement wrap" aria-label="What I design">
+    <p class="statement__text" data-resolve data-resolve-from="52" data-resolve-to="100">{site.statement}</p>
+  </section>
+
+  <!-- WORK INDEX -->
+  <section class="work" id="work" data-tone="dark" aria-labelledby="work-title">
+    <div class="work__head wrap">
+      <h2 id="work-title" class="display h-xl" data-split="lines">Four products. Every state.</h2>
+      <p class="work__sub muted">Two detect what is real. One gets drivers paid. One helps people act early on their health.</p>
+    </div>
+    <div class="work__body wrap">
+      <ol class="index" data-index>
+        {projects.map((p, i) => (
+          <li>
+            <a class="row" href={`/work/${p.slug}/`} data-row data-cover={p.cover.src} data-short={p.short} data-domain={p.domain.toLowerCase()} data-lock={`case: ${p.short}`} data-lock-pad="0">
+              <span class="row__n mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row__title"><span>{p.title}</span><span aria-hidden="true">{p.title}</span></span>
+              <span class="row__meta">
+                <span class="row__domain">{p.domain}</span>
+                <span class="row__states mono">{p.states.join(' / ')}</span>
+              </span>
+              <span class="row__thumb" aria-hidden="true"><img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" decoding="async" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <figure class="preview" data-preview aria-hidden="true">
+        <span class="preview__corners"><i></i><i></i><i></i><i></i></span>
+        <canvas></canvas>
+        <figcaption class="mono" data-preview-label>pending: point at a project</figcaption>
+      </figure>
+    </div>
+    <div class="work__more wrap">
+      <a class="btn" href="/work/" data-fill data-lock="page: work"><span class="btn__fill" aria-hidden="true"></span>All work, unresolved <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="teaser wrap grid" aria-labelledby="teaser-title">
+    <figure class="teaser__img" data-pixel>
+      <img src="/img/about-orange.webp" width="1800" height="1052" alt="Moimma seen from behind, in black with a scarf, against an orange wall" loading="lazy" decoding="async" />
+    </figure>
+    <div class="teaser__text">
+      <h2 id="teaser-title" class="h-l" data-split="lines">Always facing the work.</h2>
+      <p class="prose" data-reveal="fade">{site.about[1]}</p>
+      <a class="btn" href="/about/" data-fill data-lock="page: about"><span class="btn__fill" aria-hidden="true"></span>How I work <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>

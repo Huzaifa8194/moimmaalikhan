@@ -1,0 +1,14 @@
+---
+// First load only: the web spins out from her mask while fonts and the portrait load,
+// then the navy field collapses into the mask.
+import { webSVGInner } from '../motion/web';
+---
+<div id="loader" role="status" aria-label="Loading">
+  <div class="frame">
+    <svg class="loader__web" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" set:html={webSVGInner('ls')}></svg>
+  </div>
+  <div class="loader__meta">
+    <span>Moimma Ali Khan</span>
+    <span class="loader__count">resolving <b data-loader-count>000</b></span>
+  </div>
+</div>

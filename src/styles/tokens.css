@@ -1,0 +1,82 @@
+/* Moimma Ali Khan · tokens. Palette sampled from her portrait (wall + hoodie) and her pineapple. */
+@font-face {
+  font-family: 'Anybody';
+  src: url('/fonts/anybody-100_900-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Martian';
+  src: url('/fonts/martian-100_800-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+/* Metric-ish fallback so the swap does not jump */
+@font-face {
+  font-family: 'Anybody Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+
+:root {
+  --wall: #c8c8d6;      /* ground: the wall behind her */
+  --navy: #0b1438;      /* ink: hoodie + mask */
+  --web: #f3f2f8;       /* the white web on the mask */
+  --pine: #f2c230;      /* signal: the pineapple */
+  --muted-l: #45435e;   /* secondary on wall (5.7:1) */
+  --muted-d: #a3a2c0;   /* secondary on navy (7:1) */
+
+  --c-bg: var(--wall);
+  --c-fg: var(--navy);
+  --c-muted: var(--muted-l);
+  --c-line: rgb(11 20 56 / 0.16);
+  --c-accent: var(--pine);
+  --c-curtain: var(--navy);
+
+  --f-display: 'Anybody', 'Anybody Fallback', system-ui, sans-serif;
+  --f-body: 'Anybody', 'Anybody Fallback', system-ui, sans-serif;
+  --f-mono: 'Martian', ui-monospace, monospace;
+
+  --t-mega: clamp(4.5rem, 0.6rem + 16.5vw, 19rem);
+  --t-xl: clamp(2.6rem, 1.2rem + 5.6vw, 7rem);
+  --t-l: clamp(1.7rem, 1.15rem + 2.3vw, 3.4rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+  --t-body: clamp(1.02rem, 0.97rem + 0.2vw, 1.15rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --cols: 12;
+  --radius: 0px;
+
+  --ease-lock: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-lock: 70;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+}
+
+/* Dark chapters flip the one global ink. */
+html.is-dark {
+  --c-header: var(--web);
+}
+[data-tone='dark'] {
+  --c-bg: var(--navy);
+  --c-fg: var(--web);
+  --c-muted: var(--muted-d);
+  --c-line: rgb(243 242 248 / 0.16);
+  background: var(--c-bg);
+  color: var(--c-fg);
+}

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/site';
+const statesCount = projects.reduce((n, p) => n + p.states.length, 0);
+---
+<Base title="Work" description="Four product case studies by Moimma Ali Khan: deepfake detection, surveillance decision support, mobility ads and breast cancer awareness." page="work">
+  <section class="wk-hero wrap" aria-labelledby="wk-title">
+    <p class="mono muted wk-hero__meta">{String(projects.length).padStart(2, '0')} cases · {statesCount} states designed · 0 faces shown</p>
+    <h1 id="wk-title" class="wk-hero__title display">
+      <span data-resolve data-intro data-resolve-from="50" data-resolve-to="120">Unresolved</span>
+      <span class="l2" data-resolve data-intro data-at="0.12" data-resolve-from="50" data-resolve-to="120">until you look.</span>
+    </h1>
+    <p class="wk-hero__lede lede">Every frame below is a coarse guess. <span class="only-fine">Your pointer is the detector: hold it on a project and it resolves.</span><span class="only-touch">Scroll a project to the middle of the screen and it resolves.</span></p>
+  </section>
+
+  <section class="wall-wk wrap" aria-label="Case studies" data-wall>
+    <ol class="wall-wk__list">
+      {projects.map((p, i) => (
+        <li class={`tile tile--${i + 1}`}>
+          <a class="tile__link" href={`/work/${p.slug}/`} data-tile data-lock={`case: ${p.short}`} data-lock-pad="0" data-short={p.short} data-domain={p.domain.toLowerCase()}>
+            <figure class="tile__media">
+              <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <canvas class="tile__canvas" aria-hidden="true"></canvas>
+              <span class="tile__status mono" aria-hidden="true" data-tile-status>unresolved</span>
+            </figure>
+            <span class="tile__cap">
+              <span class="tile__n mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="tile__title display"><span>{p.title}</span><span aria-hidden="true">{p.title}</span></span>
+              <span class="tile__domain muted">{p.domain} · {p.discipline}</span>
+              <span class="tile__states mono">{p.states.join(' → ')}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wk-outro wrap" aria-label="Also">
+    <p class="h-l" data-split="lines">Off the screen, there is print work too: merch, posters, a masquerade ticket.</p>
+    <a class="btn" href="/about/#visual-title" data-fill data-lock="page: about"><span class="btn__fill" aria-hidden="true"></span>See the print work <span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</Base>
