@@ -228,7 +228,7 @@ html:not(.motion) .scan, html:not(.motion) .lens-ring { display: none; }
 .chapter__text { grid-column: 3 / span 6; }
 .states { grid-column: 1 / -1; margin-top: 2rem; display: grid; gap: 0.2rem; border-top: 1px solid var(--c-line); }
 .states li { display: flex; align-items: baseline; gap: 1.2rem; padding-block: 0.6rem; border-bottom: 1px solid var(--c-line); }
-.states__w { font-family: var(--f-display); font-weight: 820; font-size: clamp(2.6rem, 1rem + 6vw, 7.5rem); line-height: 0.9; letter-spacing: -0.02em; }
+.states__w { font-family: var(--f-display); font-weight: 820; font-size: clamp(2.2rem, 0.8rem + 4.6vw, 6rem); line-height: 0.9; letter-spacing: -0.02em; }
 .states li:nth-child(2) { padding-left: calc(100% / 9 * 1); }
 .states li:nth-child(3) { padding-left: calc(100% / 9 * 2); }
 .shot { display: grid; gap: 0.8rem; }
@@ -342,7 +342,7 @@ html:not(.motion) .scan, html:not(.motion) .lens-ring { display: none; }
 
 /* ───────── WORK PAGE: the unresolved wall ───────── */
 .wk-hero { padding-top: clamp(7rem, 5rem + 7vw, 12rem); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); display: grid; gap: clamp(1.4rem, 1rem + 1.5vw, 2.4rem); }
-.wk-hero__title { font-size: clamp(3.2rem, 0.2rem + 12.4vw, 15rem); line-height: 0.86; display: grid; }
+.wk-hero__title { font-size: clamp(3.2rem, 0.2rem + 11.6vw, 14rem); line-height: 0.86; display: grid; }
 .wk-hero__title .l2 { justify-self: end; text-align: right; }
 .wk-hero__lede { max-width: 34ch; margin-left: calc(100% / 12 * 6); }
 .only-touch { display: none; }
@@ -373,8 +373,8 @@ html:not(.motion) .scan, html:not(.motion) .lens-ring { display: none; }
 .tile__title > span { grid-area: 1 / 1; font-stretch: 58%; transition: font-stretch 0.7s var(--ease-out); white-space: nowrap; }
 .tile__title > span[aria-hidden] { visibility: hidden; font-stretch: 120%; }
 .tile__link.is-resolved .tile__title > span:first-child, .tile__link:focus-visible .tile__title > span:first-child { font-stretch: 120%; }
-.tile__states { color: var(--c-fg); opacity: 0.55; transition: opacity 0.4s ease; }
-.tile__link.is-resolved .tile__states { opacity: 1; }
+.tile__states { color: var(--c-muted); transition: color 0.4s ease; }
+.tile__link.is-resolved .tile__states, .tile__link:focus-visible .tile__states { color: var(--c-fg); }
 .tile__link:active .tile__media { scale: 0.985; }
 .tile__media { transition: scale 0.2s var(--ease-lock); }
 @media (max-width: 767px) {

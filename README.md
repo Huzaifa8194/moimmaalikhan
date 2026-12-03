@@ -1,43 +1,20 @@
-# Astro Starter Kit: Minimal
+# Moimma Ali Khan · portfolio
+
+**Concept: Resolve, face withheld.** Moimma designs the moment software goes from unsure to sure.
+Everything on the site resolves under your attention, except her face.
+
+- Hero: the web on her mask spreads across the page, behind a cutout of her. A scan lens shows an edge-detected "detector view", and the letters of her name widen as the lens nears them.
+- Detector brackets lock onto whatever you point at or tab to, and name it in her vocabulary.
+- Work index and `/work/` wall: covers start as pixel guesses and resolve when you look at them.
+- Four case studies (raw input → ambiguity → states → confidence), an About page, and a 404 with her pineapple.
+
+Stack: Astro 7 (Vite) + GSAP + Lenis, vanilla TS, no WebGL. Design notes are in `DESIGN.md`. All content is in `src/data/site.ts`.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Before deploying, set the real domain in `astro.config.mjs` (`site`), `src/data/site.ts` (`url`) and `public/robots.txt`.
